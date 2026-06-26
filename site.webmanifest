@@ -1,0 +1,15 @@
+{
+  "name": "Homeland Realty Corp × JJ Title — Presentation Folder",
+  "short_name": "HRC × JJ Folder",
+  "description": "An interactive 3D presentation folder. Designed & developed by Zynora Technologies.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1018",
+  "theme_color": "#0e2a49",
+  "icons": [
+    { "src": "/assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

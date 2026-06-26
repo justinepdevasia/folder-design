@@ -1,0 +1,4 @@
+# Original source images — already copied (renamed) into assets/, not needed at runtime
+fwdsampleadimagessponsorship/
+.DS_Store
+*.log

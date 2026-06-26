@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Homeland Realty Corp × JJ Title — Presentation Folder</title>
+  <meta name="description" content="An interactive 3D presentation folder for Homeland Realty Corp & JJ Title — explore the cover, sponsor brochures, and inside pockets. Designed & developed by Zynora Technologies." />
+  <meta name="theme-color" content="#0e2a49" />
+
+  <!-- Icons -->
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="HRC × JJ Folder" />
+
+  <!-- Open Graph / social share -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Zynora Technologies" />
+  <meta property="og:title" content="Homeland Realty Corp × JJ Title — Interactive 3D Folder" />
+  <meta property="og:description" content="Explore the presentation folder in 3D — cover, sponsor brochures, and inside pockets. Designed & developed by Zynora Technologies." />
+  <meta property="og:image" content="https://folder-design-mu.vercel.app/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://folder-design-mu.vercel.app/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Homeland Realty Corp × JJ Title — Interactive 3D Folder" />
+  <meta name="twitter:description" content="Explore the presentation folder in 3D. Designed & developed by Zynora Technologies." />
+  <meta name="twitter:image" content="https://folder-design-mu.vercel.app/assets/og-image.png" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; overflow: hidden; background: #0b1018; overscroll-behavior: none; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      color: #eef2f8;
+    }
+    #scene {
+      display: block; width: 100vw; height: 100vh; height: 100dvh;
+      cursor: grab; touch-action: none; /* let OrbitControls handle touch gestures */
+    }
+    #scene:active { cursor: grabbing; }
+
+    /* top-left title */
+    .brand {
+      position: fixed; top: 22px; left: 26px; z-index: 10; pointer-events: none;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+    }
+    .brand h1 { font-size: 17px; font-weight: 700; letter-spacing: 0.3px; }
+    .brand .x { color: #c6a35a; font-weight: 400; margin: 0 6px; }
+    .brand p { font-size: 12px; opacity: 0.6; margin-top: 3px; letter-spacing: 1.5px; }
+
+    /* hint */
+    .hint {
+      position: fixed; top: 24px; right: 26px; z-index: 10;
+      font-size: 12px; opacity: 0.55; text-align: right; line-height: 1.6;
+      pointer-events: none;
+    }
+
+    /* agency credit (bottom-left) — the studio that built this */
+    .credit {
+      position: fixed; bottom: 26px; left: 26px; z-index: 11;
+      display: flex; align-items: center; gap: 12px;
+      padding: 9px 16px 9px 10px;
+      background: rgba(18, 24, 34, 0.72);
+      border: 1px solid rgba(198, 163, 90, 0.32);
+      backdrop-filter: blur(14px);
+      border-radius: 13px;
+      text-decoration: none; color: #eef2f8;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .credit:hover {
+      transform: translateY(-2px);
+      border-color: rgba(198, 163, 90, 0.7);
+      box-shadow: 0 14px 46px rgba(0,0,0,0.6);
+    }
+    .credit-mark {
+      width: 34px; height: 34px; flex: none; border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 18px; color: #1a1205;
+      background: linear-gradient(150deg, #d8bd80, #c6a35a 55%, #ad8c44);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.5);
+    }
+    .credit-text { display: flex; flex-direction: column; line-height: 1.25; }
+    .credit-sub {
+      font-size: 9.5px; letter-spacing: 1.8px; font-weight: 600;
+      color: rgba(198, 163, 90, 0.95); text-transform: uppercase;
+    }
+    .credit-name { font-size: 14px; font-weight: 700; letter-spacing: 0.2px; }
+    .credit-arrow { color: #c6a35a; font-size: 12px; margin-left: 2px; opacity: 0.85; }
+
+    /* bottom control bar */
+    .bar {
+      position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%);
+      z-index: 10; display: flex; gap: 8px; padding: 8px;
+      background: rgba(18, 24, 34, 0.72);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(14px);
+      border-radius: 14px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    }
+    .bar button {
+      border: 1px solid transparent; background: transparent; color: #cdd6e4;
+      font-size: 13px; font-weight: 600; letter-spacing: 0.2px;
+      padding: 10px 16px; border-radius: 9px; cursor: pointer;
+      transition: all 0.18s ease; white-space: nowrap;
+    }
+    .bar button:hover { background: rgba(255,255,255,0.07); color: #fff; }
+    .bar button.active {
+      background: linear-gradient(180deg, #c6a35a, #ad8c44);
+      color: #1a1205; border-color: rgba(255,255,255,0.2);
+    }
+    .bar .sep { width: 1px; background: rgba(255,255,255,0.1); margin: 4px 4px; }
+
+    /* loading */
+    #loading {
+      position: fixed; inset: 0; z-index: 20; display: flex;
+      align-items: center; justify-content: center; flex-direction: column;
+      background: #0b1018; transition: opacity 0.5s ease; gap: 18px;
+    }
+    #loading.hidden { opacity: 0; pointer-events: none; }
+    .spinner {
+      width: 38px; height: 38px; border: 3px solid rgba(198,163,90,0.25);
+      border-top-color: #c6a35a; border-radius: 50%; animation: spin 0.9s linear infinite;
+    }
+    #loading p { font-size: 13px; letter-spacing: 2px; opacity: 0.6; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 760px) {
+      .hint { display: none; }
+      .brand { top: 14px; left: 14px; max-width: 52vw; }
+      .brand h1 { font-size: 13px; line-height: 1.25; }
+      .brand p { display: none; }
+
+      /* credit moves to the top-right (out of the way of the controls) */
+      .credit {
+        top: 12px; right: 12px; bottom: auto; left: auto;
+        max-width: 44vw; padding: 7px 11px 7px 7px; gap: 8px;
+      }
+      .credit:hover { transform: translateY(-2px); }
+      .credit-mark { width: 28px; height: 28px; font-size: 15px; }
+      .credit-sub { font-size: 8px; letter-spacing: 1.4px; }
+      .credit-name { font-size: 12px; }
+
+      /* controls wrap onto the bottom, comfortable touch targets */
+      .bar {
+        bottom: max(14px, env(safe-area-inset-bottom));
+        left: 12px; right: 12px; transform: none;
+        flex-wrap: wrap; justify-content: center; gap: 6px;
+        padding: 8px; border-radius: 16px;
+      }
+      .bar .sep { display: none; }
+      .bar button { padding: 10px 12px; font-size: 12px; flex: 0 0 auto; }
+    }
+
+    @media (max-width: 380px) {
+      .bar button { padding: 9px 10px; font-size: 11px; }
+      .brand h1 { font-size: 12.5px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <div class="brand">
+    <h1>HOMELAND REALTY CORP <span class="x">×</span> JJ TITLE</h1>
+    <p>PRESENTATION FOLDER — INTERACTIVE 3D</p>
+  </div>
+
+  <div class="hint">
+    Drag to rotate · Scroll to zoom<br />
+    Right-drag to pan
+  </div>
+
+  <div class="bar">
+    <button data-view="front">Front Cover</button>
+    <button data-view="back">Back (Sponsors)</button>
+    <span class="sep"></span>
+    <button data-view="open">Open Folder</button>
+    <button data-view="inside">Look Inside</button>
+    <span class="sep"></span>
+    <button id="spin">Auto-Spin</button>
+  </div>
+
+  <a class="credit" href="https://www.zynoratechnologies.com/" target="_blank" rel="noopener">
+    <span class="credit-mark">Z</span>
+    <span class="credit-text">
+      <span class="credit-sub">Designed &amp; Developed by</span>
+      <span class="credit-name">Zynora Technologies <span class="credit-arrow">↗</span></span>
+    </span>
+  </a>
+
+  <div id="loading">
+    <div class="spinner"></div>
+    <p>PREPARING PRESENTATION</p>
+  </div>
+
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js" } }
+  </script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
